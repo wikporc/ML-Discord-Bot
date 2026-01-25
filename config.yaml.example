@@ -4,6 +4,9 @@ update_interval: 30
 
 plotting:
   enabled: false
+  # List the keys you want to see in the Discord chart.
+  # These must match the keys you pass to pbar.log({'loss': 0.1, ...})
+  # Common examples: ["loss", "accuracy", "val_loss", "val_accuracy", "lr", "epoch"]
   metrics: ["loss"]
   interval: 10
 
