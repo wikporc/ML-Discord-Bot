@@ -2,3 +2,7 @@ discord.py
 python-dotenv
 PyYAML
 pytest
+requests
+tqdm
+matplotlib
+psycopg2-binary
