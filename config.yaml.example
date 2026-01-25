@@ -1,2 +1,13 @@
 channel_id: 000000000000000000
 application_id: 000000000000000000
+update_interval: 30
+
+plotting:
+  enabled: false
+  metrics: ["loss"]
+  interval: 10
+
+database:
+  enabled: false
+  dsn: ""
+  table_name: "training_metrics"

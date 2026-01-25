@@ -14,36 +14,47 @@ A simple Discord bot to track progress of your Machine Learning training jobs.
 ## Configuration
 
 ### 1. Discord Token
-Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env
-```
-Open `.env` and add your Discord Bot Token:
-```env
-DISCORD_TOKEN=your_token_here
-```
-
+...
 ### 2. Application Configuration
-Open `config.yaml` and set the following:
-- `channel_id`: The Discord channel ID where the bot should send updates.
-- `application_id`: The Discord Application ID (found in the Discord Developer Portal).
+...
+- `update_interval`: (Optional) Seconds between message updates (default: 30).
 
-Example `config.yaml`:
-```yaml
-channel_id: 123456789012345678
-application_id: 987654321098765432
-```
+## Usage
 
-## Running the Bot
+### Simple Message Test
+...
 
-To start the bot and send a test message:
-```bash
-python src/main.py
-```
+### Live Training Progress (TQDM style)
+...
 
-## Testing
+### Metrics & Charts
+To log metrics and see live charts in Discord:
 
-Run unit tests for configuration:
-```bash
-pytest
-```
+1. Install optional dependencies:
+   ```bash
+   pip install matplotlib psycopg2-binary
+   ```
+2. Enable in `config.yaml`:
+   ```yaml
+   plotting:
+     enabled: true
+     metrics: ["loss", "accuracy"]
+     interval: 20  # Update plot every 20 steps
+   ```
+3. Use `pbar.log()`:
+   ```python
+   for batch in pbar:
+       loss = ...
+       pbar.log({"loss": loss})
+   ```
+
+## Database Logging (PostgreSQL)
+To stream metrics to your RasPi or any PostgreSQL server:
+
+1. Enable in `config.yaml`:
+   ```yaml
+   database:
+     enabled: true
+     dsn: "postgresql://user:password@host:port/dbname"
+   ```
+2. The bot will automatically create the `training_metrics` table if it doesn't exist.

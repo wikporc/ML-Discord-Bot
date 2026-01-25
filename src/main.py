@@ -1,6 +1,6 @@
 import discord
 import asyncio
-from src.config import get_config
+from config import get_config
 
 class BotClient(discord.Client):
     def __init__(self, config, *args, **kwargs):
